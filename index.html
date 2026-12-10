@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="DevStudio Hub — ismlar daftari, loyihalar va HTML kod sinovi.">
+  <meta name="author" content="Muhammadqodir Yusupjonov">
+  <title>DevStudio Hub · Ismlar, Loyihalar va Kod Sinovi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b14;
+      --card: rgba(17, 25, 40, .88);
+      --card-soft: rgba(11, 18, 31, .88);
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --purple: #8b5cf6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(96, 165, 250, .22);
+      --danger: #fb7185;
+      --radius: 18px;
+      --font: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); font-family: var(--font);
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 12% 8%, rgba(59,130,246,.20), transparent 38%),
+                        radial-gradient(circle at 88% 14%, rgba(16,185,129,.14), transparent 38%),
+                        radial-gradient(circle at 50% 100%, rgba(139,92,246,.10), transparent 42%);
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1060px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 48px; }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding: 14px 18px; background: rgba(12,19,33,.88); border: 1px solid var(--border);
+      border-radius: 18px; margin-bottom: 28px; backdrop-filter: blur(16px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg,var(--primary),var(--accent)); }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn, .filter-btn {
+      border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: var(--muted);
+      padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 700; transition: .18s;
+    }
+    .nav-btn:hover, .filter-btn:hover { color: white; border-color: var(--primary); }
+    .nav-btn.active, .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .hero { text-align: center; margin: 0 auto 28px; max-width: 720px; }
+    .eyebrow { color: #60a5fa; text-transform: uppercase; letter-spacing: .15em; font-size: 11px; font-weight: 800; }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(28px,5vw,43px); line-height: 1.12; letter-spacing: -.045em; }
+    .hero h1 span { background: linear-gradient(90deg,#60a5fa,#34d399); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 14px; }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn .18s ease-out; }
+    @keyframes fadeIn { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 23px; margin-bottom: 20px; box-shadow: 0 18px 45px rgba(0,0,0,.2); }
+    .panel h2 { margin: 0 0 7px; font-size: 18px; }
+    .panel .hint { margin: 0 0 17px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 11px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 165px; gap: 11px; margin-bottom: 11px; }
+    input, select, textarea {
+      width: 100%; min-width: 0; color: white; background: rgba(5,10,20,.86);
+      border: 1px solid rgba(255,255,255,.13); border-radius: 11px; padding: 12px 13px;
+      outline: none; transition: border-color .15s, box-shadow .15s; font-size: 13.5px;
+    }
+    input::placeholder, textarea::placeholder { color: #718096; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+    textarea { resize: vertical; min-height: 78px; line-height: 1.5; }
+    select option { background: #101827; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 7px; border: 0; border-radius: 11px; padding: 12px 19px; color: white; font-size: 13.5px; font-weight: 800; background: linear-gradient(135deg,var(--primary),#2563eb); transition: filter .15s, transform .15s; }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .btn-green { background: linear-gradient(135deg,var(--accent),#059669); }
+    .status { margin-top: 12px; min-height: 18px; color: var(--muted); font-size: 12.5px; }
+    .status.ok { color: #34d399; }
+    .status.err { color: var(--danger); }
+    .list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 24px 0 12px; }
+    .list-head h3 { margin: 0; font-size: 15px; }
+    .count { color: var(--muted); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 13px; }
+    .name-chip, .card, .empty-state {
+      background: var(--card); border: 1px solid rgba(255,255,255,.09); border-radius: 15px; padding: 17px;
+    }
+    .name-chip { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .name-main { min-width: 0; overflow-wrap: anywhere; }
+    .name-main strong { font-size: 14px; }
+    .name-note { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 208px; transition: transform .18s,border-color .18s; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(96,165,250,.5); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 11px; }
+    .tag { display: inline-flex; padding: 4px 9px; border-radius: 7px; background: rgba(59,130,246,.16); color: #93c5fd; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .card-id { color: var(--muted); font-size: 11px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; overflow-wrap: anywhere; }
+    .card-desc { margin: 0 0 17px; color: #a8b4c5; font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.08); color: var(--muted); font-size: 11px; }
+    .actions { display: flex; gap: 6px; align-items: center; }
+    .mini-btn { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: white; border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 700; }
+    .mini-btn:hover { background: rgba(244,63,94,.16); border-color: rgba(244,63,94,.4); }
+    .empty-state { grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--muted); font-size: 13px; border-style: dashed; }
+    .tools-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 18px 0 13px; }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; }
+    .filter-btn { padding: 7px 11px; font-size: 11.5px; }
+    .search { max-width: 260px; }
+    .sandbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .editor-wrap label { display: block; margin-bottom: 8px; font-size: 12px; color: var(--muted); font-weight: 700; }
+    .code-area { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 290px; font-size: 13px; }
+    iframe { width: 100%; height: 290px; border: 1px solid var(--border); border-radius: 11px; background: #fff; }
+    .footer { text-align: center; margin-top: 38px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 720px) {
+      .row, .row-3, .sandbox-grid { grid-template-columns: 1fr; }
+      .search { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="brand">
+      <div class="brand-mark">🚀</div>
+      <div>DevStudio Hub</div>
+    </div>
+    <nav class="nav-tabs">
+      <button type="button" class="nav-btn active" data-tab="namesSec">✍️ Ismlar daftari (<span id="nameCount">0</span>)</button>
+      <button type="button" class="nav-btn" data-tab="projectsSec">💡 Loyihalar (<span id="projCount">0</span>)</button>
+      <button type="button" class="nav-btn" data-tab="sandboxSec">⚡ HTML Kod Sinovi</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">TiDB Cloud · Universal Platforma</div>
+    <h1>Ismlar, g'oyalar va <span>jonli kod maydoni</span></h1>
+    <p>Ismlar daftariga o'z nomingizni qoldiring, loyihalaringizni bulutga joylang yoki HTML/CSS kodlaringizni bir zumda sinab ko'ring.</p>
+  </section>
+
+  <!-- 1-BO'LIM: ISMLAR DAFTARI -->
+  <section id="namesSec" class="section active">
+    <div class="panel">
+      <h2>✍️ Ismlar daftariga yozilish</h2>
+      <p class="hint">Ismingiz va qisqacha izohingiz to'g'ridan-to'g'ri MySQL ma'lumotlar bazasida saqlanadi.</p>
+      <form id="nameForm" class="row">
+        <input type="text" id="fullName" placeholder="Ismingiz (masalan: Muhammadqodir)" maxlength="80" required>
+        <input type="text" id="nameNote" placeholder="Tilak yoki guruh nomi (ixtiyoriy)" maxlength="140">
+        <button type="submit" id="nameBtn" class="btn btn-green">Saqlash ✓</button>
+      </form>
+      <div id="nameStatus" class="status"></div>
+    </div>
+    <div class="list-head">
+      <h3>Ro'yxatga yozilganlar</h3>
+      <span id="nameListInfo" class="count">Yuklanmoqda...</span>
+    </div>
+    <div class="grid" id="namesGrid">
+      <div class="empty-state">Ma'lumotlar yuklanmoqda...</div>
+    </div>
+  </section>
+
+  <!-- 2-BO'LIM: LOYIHALAR -->
+  <section id="projectsSec" class="section">
+    <div class="panel">
+      <h2>💡 Yangi loyiha yoki g'oya joylash</h2>
+      <p class="hint">Veb-sayt, Telegram bot yoki dasturlash g'oyangizni boshqalar bilan ulashing.</p>
+      <form id="projForm">
+        <div class="row-3">
+          <input type="text" id="pTitle" placeholder="Loyiha nomi" maxlength="100" required>
+          <input type="text" id="pAuthor" placeholder="Muallif ismi" maxlength="80" required>
+          <select id="pCat">
+            <option value="Web">🌐 Web</option>
+            <option value="AI & Bot">🤖 AI & Bot</option>
+            <option value="Mobil">📱 Mobil</option>
+            <option value="Dizayn">🎨 Dizayn</option>
+          </select>
+        </div>
+        <textarea id="pDesc" placeholder="Loyiha tavsifi yoki havolasi..." maxlength="300" required style="margin-bottom:12px"></textarea>
+        <button type="submit" id="projBtn" class="btn">Joylashtirish →</button>
+      </form>
+      <div id="projStatus" class="status"></div>
+    </div>
+
+    <div class="tools-row">
+      <div class="filters" id="catFilters">
+        <button type="button" class="filter-btn active" data-cat="ALL">Barchasi</button>
+        <button type="button" class="filter-btn" data-cat="Web">🌐 Web</button>
+        <button type="button" class="filter-btn" data-cat="AI & Bot">🤖 AI & Bot</button>
+        <button type="button" class="filter-btn" data-cat="Mobil">📱 Mobil</button>
+        <button type="button" class="filter-btn" data-cat="Dizayn">🎨 Dizayn</button>
+      </div>
+      <input type="text" id="projSearch" class="search" placeholder="🔍 Qidirish...">
+    </div>
+
+    <div class="grid" id="projGrid">
+      <div class="empty-state">Loyihalar yuklanmoqda...</div>
+    </div>
+  </section>
+
+  <!-- 3-BO'LIM: HTML KOD SINOVI -->
+  <section id="sandboxSec" class="section">
+    <div class="panel">
+      <h2>⚡ Jonli HTML/CSS Sinov Maydoni</h2>
+      <p class="hint">Chap tomonda HTML/CSS kod yozing — o'ng tomonda natija darhol ko'rinadi.</p>
+      <div class="sandbox-grid">
+        <div class="editor-wrap">
+          <label for="codeEditor">HTML / CSS KOD</label>
+          <textarea id="codeEditor" class="code-area"><style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    padding: 36px 16px;
+    background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+    color: #0f172a;
+  }
+  h2 { color: #2563eb; margin-bottom: 8px; }
+  button {
+    background: #10b981; color: white; border: 0;
+    padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer;
+  }
+</style>
+<h2>Salom, DevStudio Hub!</h2>
+<p>Bu yerda HTML kodingizni darhol sinab ko'rishingiz mumkin.</p>
+<button onclick="alert('Kod muvaffaqiyatli ishladi!')">Sinab ko'rish</button></textarea>
+        </div>
+        <div class="editor-wrap">
+          <label>JONLI NATIJA</label>
+          <iframe id="previewFrame"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">Muallif: <strong>Muhammadqodir Yusupjonov</strong> · © 2026 DevStudio Hub</footer>
+</div>
+
+<script>
+(() => {
+  const esc = (s) => String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  let projectsData = [];
+  let currentCat = 'ALL';
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const loadNames = async () => {
+    const grid = document.getElementById('namesGrid');
+    const info = document.getElementById('nameListInfo');
+    try {
+      const res = await fetch('/api/notes?type=names');
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Server xatosi');
+      document.getElementById('nameCount').textContent = data.length;
+      info.textContent = `Jami ${data.length} ta yozuv`;
+      grid.innerHTML = data.length ? data.map(item => `
+        <div class="name-chip">
+          <div class="name-main">
+            <strong>👤 ${esc(item.full_name)}</strong>
+            ${item.note ? `<div class="name-note">${esc(item.note)}</div>` : ''}
+          </div>
+          <button type="button" class="mini-btn" onclick="delItem('names', ${item.id})" title="O'chirish">🗑️</button>
+        </div>
+      `).join('') : '<div class="empty-state">Hozircha ismlar yoq. Birinchi bolib yozing!</div>';
+    } catch (e) {
+      info.textContent = 'Xatolik';
+      grid.innerHTML = `<div class="empty-state" style="color:var(--danger)">Xato: ${esc(e.message)}</div>`;
+    }
+  };
+
+  document.getElementById('nameForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('nameBtn');
+    const st = document.getElementById('nameStatus');
+    btn.disabled = true;
+    st.className = 'status';
+    st.textContent = 'Saqlanmoqda...';
+    try {
+      const res = await fetch('/api/notes?type=names', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: document.getElementById('fullName').value,
+          note: document.getElementById('nameNote').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Saqlashda xatolik');
+      e.target.reset();
+      st.className = 'status ok';
+      st.textContent = '✅ Ismingiz muvaffaqiyatli saqlandi!';
+      await loadNames();
+    } catch (err) {
+      st.className = 'status err';
+      st.textContent = '❌ ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  const renderProjects = () => {
+    const grid = document.getElementById('projGrid');
+    const q = document.getElementById('projSearch').value.toLowerCase().trim();
+    const filtered = projectsData.filter(p => {
+      const okCat = currentCat === 'ALL' || p.category === currentCat;
+      const okQ = p.title.toLowerCase().includes(q) ||
+                  p.author.toLowerCase().includes(q) ||
+                  p.description.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+
+    grid.innerHTML = filtered.length ? filtered.map(p => `
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag">${esc(p.category)}</span>
+            <span class="card-id">#${p.id}</span>
+          </div>
+          <h3>${esc(p.title)}</h3>
+          <p class="card-desc">${esc(p.description)}</p>
+        </div>
+        <div class="card-foot">
+          <span>👤 ${esc(p.author)}</span>
+          <div class="actions">
+            <button type="button" class="mini-btn" onclick="likeProj(${p.id})">❤️ ${p.likes || 0}</button>
+            <button type="button" class="mini-btn" onclick="delItem('projects', ${p.id})">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `).join('') : '<div class="empty-state">Bu bolimda loyihalar topilmadi.</div>';
+  };
+
+  const loadProjects = async () => {
+    const grid = document.getElementById('projGrid');
+    try {
+      const res = await fetch('/api/notes?type=projects');
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Server xatosi');
+      projectsData = Array.isArray(data) ? data : [];
+      document.getElementById('projCount').textContent = projectsData.length;
+      renderProjects();
+    } catch (e) {
+      grid.innerHTML = `<div class="empty-state" style="color:var(--danger)">Xato: ${esc(e.message)}</div>`;
+    }
+  };
+
+  document.getElementById('projForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('projBtn');
+    const st = document.getElementById('projStatus');
+    btn.disabled = true;
+    st.className = 'status';
+    st.textContent = 'Joylashtirilmoqda...';
+    try {
+      const res = await fetch('/api/notes?type=projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: document.getElementById('pTitle').value,
+          author: document.getElementById('pAuthor').value,
+          category: document.getElementById('pCat').value,
+          description: document.getElementById('pDesc').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Saqlashda xatolik');
+      e.target.reset();
+      st.className = 'status ok';
+      st.textContent = '✅ Loyiha muvaffaqiyatli qoshildi!';
+      await loadProjects();
+    } catch (err) {
+      st.className = 'status err';
+      st.textContent = '❌ ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('catFilters').addEventListener('click', (e) => {
+    if (!e.target.classList.contains('filter-btn')) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    currentCat = e.target.dataset.cat;
+    renderProjects();
+  });
+
+  document.getElementById('projSearch').addEventListener('input', renderProjects);
+
+  window.likeProj = async (id) => {
+    await fetch('/api/notes?type=projects', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id })
+    });
+    loadProjects();
+  };
+
+  window.delItem = async (type, id) => {
+    if (!confirm("Rostdan ham o'chirmoqchimisiz?")) return;
+    await fetch(`/api/notes?type=${type}&id=${id}`, { method: 'DELETE' });
+    type === 'names' ? loadNames() : loadProjects();
+  };
+
+  const editor = document.getElementById('codeEditor');
+  const frame = document.getElementById('previewFrame');
+  const updatePreview = () => { frame.srcdoc = editor.value; };
+  editor.addEventListener('input', updatePreview);
+  updatePreview();
+
+  loadNames();
+  loadProjects();
+})();
+</script>
+</body>
+</html>
